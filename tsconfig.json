@@ -1,0 +1,4 @@
+{
+  "extends": "eslint-config-kyle/tsconfig.base.json",
+  "include": ["src"]
+}

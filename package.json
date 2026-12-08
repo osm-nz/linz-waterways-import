@@ -1,0 +1,31 @@
+{
+  "name": "linz-waterways-import",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "request-export": "tsx --env-file-if-exists=.env src/download/requestExport",
+    "download-linz": "tsx --env-file-if-exists=.env src/download/downloadLinzExport",
+    "preprocess": "tsx src/preprocessLinzData",
+    "conflate": "tsx --max-old-space-size=8192 src/cli",
+    "lint": "eslint . && tsc"
+  },
+  "dependencies": {
+    "@osm-conflation-engine/cli": "3.16.0-beta",
+    "csv-parser": "^3.2.1",
+    "koordinates-api": "^0.0.3"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^26.0.1",
+    "eslint": "^10.6.0",
+    "eslint-config-kyle": "^29.0.1",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  },
+  "prettier": "eslint-config-kyle/prettier",
+  "engineStrict": true,
+  "engines": {
+    "node": ">=v26"
+  }
+}

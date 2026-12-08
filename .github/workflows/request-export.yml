@@ -1,0 +1,29 @@
+name: Request Export
+
+on:
+  schedule:
+    - cron: '6 16 * * 3' # at 04:06am on Wednesday NZST
+  workflow_dispatch:
+
+jobs:
+  request-export:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: ⏬ Checkout code
+        uses: actions/checkout@v7
+
+      - name: 🔢 Use Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26.x
+
+      - name: ⏬ Install
+        run: |
+          npm ci
+
+      - name: 🥝 Request LINZ to generate an export
+        run: |
+          npm run request-export
+        env:
+          LINZ_API_KEY: ${{ secrets.LINZ_API_KEY }}
