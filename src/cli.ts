@@ -24,6 +24,8 @@ const config: Config = {
       'https://data.linz.govt.nz/layer/103632-nz-river-name-lines-pilot/',
     license_waiver_url: 'https://osm.wiki/File:LINZ_OSM-CC-4.0_waiver.pdf',
     default_imagery: 'LINZ_NZ_Aerial_Imagery',
+    image_url:
+      'https://upload.wikimedia.org/wikipedia/commons/0/06/Clarence_River_New_Zealand_1.jpg',
   },
   source_data: {
     type: 'file',
